@@ -567,10 +567,10 @@ window.SITE_DATA = {
     {
       title: "DreamFace",
       subtitle: "Commercial AI Platform for Image & Video Generation",
-      period: "2025 – Present",
-      status: "Ongoing",
+      period: "Nov 2025 – Jul 2026",
+      status: "Completed",
       description:
-        "Contributed to video generation foundation models and agents for DreamFace, an AI creative platform for avatar video, video synthesis, and photography.",
+        "Contributed to video generation foundation models, video agents, and training director and storyboarding agents for DreamFace, an AI creative platform for avatar video, video synthesis, and photography.",
       links: [
         { label: "Visit Platform", url: "https://www.dreamfaceapp.com/" }
       ]
