@@ -142,6 +142,8 @@
     viewer.load(DATA.hero[0]);
   })();
 
+  var selectGalleryItem = null;
+
   /* ── Gallery ── */
   (function () {
     var root = document.querySelector(".gallery");
@@ -150,6 +152,7 @@
     var rail = root.querySelector(".rail");
     var blurb = root.querySelector("[data-blurb]");
     var caption = root.querySelector("[data-caption]");
+    var groupTabs = [];
 
     function showItem(item, btn) {
       rail.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", String(o === btn)); });
@@ -158,7 +161,7 @@
       caption.appendChild(document.createTextNode(item.text));
       viewer.load(item.id);
     }
-    function showGroup(group, tab) {
+    function showGroup(group, tab, targetId) {
       tabs.querySelectorAll("button").forEach(function (o) {
         var on = o === tab;
         o.setAttribute("aria-selected", String(on));
@@ -168,24 +171,168 @@
       blurb.hidden = !group.blurb;
       rail.textContent = "";
       rail.scrollTop = 0; rail.scrollLeft = 0;
-      var first = null;
+      var chosen = null;
       group.items.forEach(function (item) {
         var b = el("button", { type: "button", "aria-pressed": "false" });
         b.appendChild(el("img", { src: BASE + item.id + ".jpg", alt: "", loading: "lazy", width: 96, height: 55 }));
         b.appendChild(el("span", {}, item.title));
         b.addEventListener("click", function () { showItem(item, b); });
         rail.appendChild(b);
-        if (!first) first = [item, b];
+        if (!chosen || (targetId && item.id === targetId)) chosen = [item, b];
       });
-      showItem(first[0], first[1]);
+      if (chosen) showItem(chosen[0], chosen[1]);
     }
     DATA.groups.forEach(function (group, i) {
       var t = el("button", { type: "button", role: "tab", "aria-selected": "false" }, group.label);
       t.addEventListener("click", function () { showGroup(group, t); });
       tabs.appendChild(t);
+      groupTabs.push({ group: group, tab: t });
       if (i === 0) showGroup(group, t);
     });
     arrowKeys(tabs, "button");
+
+    selectGalleryItem = function (id) {
+      for (var i = 0; i < groupTabs.length; i++) {
+        var g = groupTabs[i].group;
+        for (var j = 0; j < g.items.length; j++) {
+          if (g.items[j].id === id) {
+            showGroup(g, groupTabs[i].tab, id);
+            var sec = document.getElementById("results");
+            if (sec) sec.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+            return;
+          }
+        }
+      }
+    };
+  })();
+
+  /* ── Highlights reel ── */
+  (function () {
+    var sec = document.getElementById("highlights");
+    if (!sec || !DATA.reel) return;
+    var reel = DATA.reel;
+    var stage = sec.querySelector("[data-reel-toggle]");
+    var video = sec.querySelector("video");
+    var beatsWrap = sec.querySelector("[data-reel-beats]");
+    var shots = reel.shots;
+    var beatEls = [];
+    var loaded = false;
+    var visible = false;
+    var userPaused = reduceMotion;
+    var rafId = 0;
+
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+
+    shots.forEach(function (s, idx) {
+      var b = el("button", {
+        type: "button",
+        class: "reel-beat",
+        title: s.title,
+        "aria-label": "Jump to " + s.title
+      });
+      b.style.setProperty("--w", String(s.t1 - s.t0));
+      var fill = document.createElement("i");
+      b.appendChild(fill);
+      b.addEventListener("click", function () {
+        ensureLoaded();
+        video.currentTime = s.t0 + 0.01;
+        syncUI(s.t0 + 0.01);
+        if (video.paused && !userPaused) startPlay();
+      });
+      beatsWrap.appendChild(b);
+      beatEls.push({ btn: b, fill: fill, shot: s, idx: idx });
+    });
+
+    function ensureLoaded() {
+      if (loaded) return;
+      loaded = true;
+      video.src = BASE + reel.src;
+      video.load();
+    }
+
+    function startPlay() {
+      ensureLoaded();
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+
+    function syncPausedState() {
+      var paused = video.paused;
+      stage.classList.toggle("is-paused", paused);
+      stage.setAttribute("aria-label", paused ? "Play highlight reel" : "Pause highlight reel");
+    }
+
+    function togglePlayback() {
+      userPaused = !video.paused;
+      if (video.paused) {
+        if (video.ended) video.currentTime = 0;
+        startPlay();
+      } else {
+        video.pause();
+      }
+    }
+
+    function syncUI(t) {
+      var dur = video.duration || reel.duration;
+      var cur = Math.max(0, Math.min(dur - 0.001, t));
+      var idx = shots.length - 1;
+      for (var i = 0; i < shots.length; i++) {
+        if (cur >= shots[i].t0 && cur < shots[i].t1) { idx = i; break; }
+      }
+      var shot = shots[idx];
+
+      beatEls.forEach(function (be, i) {
+        be.btn.classList.toggle("is-done", i < idx);
+        be.btn.classList.toggle("is-active", i === idx);
+        if (i < idx) be.fill.style.width = "100%";
+        else if (i > idx) be.fill.style.width = "0";
+        else {
+          var frac = (cur - shot.t0) / Math.max(0.01, shot.t1 - shot.t0);
+          be.fill.style.width = Math.max(0, Math.min(1, frac)) * 100 + "%";
+        }
+      });
+    }
+
+    function tick() {
+      syncUI(video.currentTime);
+      if (!video.paused) rafId = requestAnimationFrame(tick);
+      else rafId = 0;
+    }
+
+    video.addEventListener("play", function () { syncPausedState(); if (!rafId) tick(); });
+    video.addEventListener("pause", function () { syncPausedState(); if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } });
+    video.addEventListener("seeked", function () { syncUI(video.currentTime); });
+    video.addEventListener("ended", function () {
+      if (!userPaused && visible) {
+        video.currentTime = 0;
+        startPlay();
+      } else {
+        syncPausedState();
+      }
+    });
+
+    stage.addEventListener("click", togglePlayback);
+    stage.addEventListener("keydown", function (e) {
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        togglePlayback();
+      }
+    });
+
+    syncUI(0);
+    syncPausedState();
+
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      if (visible) {
+        ensureLoaded();
+        if (!userPaused) startPlay();
+      } else {
+        video.pause();
+      }
+    }, { threshold: 0.2 }).observe(sec);
   })();
 
   /* ── Same scene, different action ── */

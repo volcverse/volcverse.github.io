@@ -748,3 +748,52 @@ th, td { padding: 10px 12px; }
   border-top: 1px solid var(--rule);
   font-weight: 600;
 }
+
+/* ── Highlights reel between teaser and results ── */
+.showcase { padding-top: clamp(28px, 4vw, 48px); }
+.reel { margin: 0; }
+.reel-stage {
+  position: relative; width: 100%; aspect-ratio: 832 / 480;
+  background: var(--stage); overflow: hidden;
+  border: 1px solid var(--rule);
+  cursor: pointer;
+}
+.reel-stage video {
+  width: 100%; height: 100%; object-fit: cover;
+  pointer-events: none;
+}
+.reel-pause-cue {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%) scale(0.92);
+  width: 58px; height: 58px;
+  display: grid; place-items: center;
+  background: rgba(8, 16, 36, 0.72); color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.reel-stage.is-paused .reel-pause-cue {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+.reel-beats {
+  display: flex; gap: 4px;
+  margin-top: 8px;
+}
+.reel-beat {
+  position: relative; flex: var(--w, 1) 1 0; height: 22px;
+  padding: 0; border: 0; background: transparent; cursor: pointer;
+}
+.reel-beat::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 5px;
+  background: var(--rule);
+  transition: background-color 0.14s ease;
+}
+.reel-beat:hover::before { background: #a8b7d0; }
+.reel-beat i {
+  position: absolute; left: 0; top: 8px; height: 5px; width: 0;
+  background: var(--blue);
+  pointer-events: none;
+}
+.reel-beat.is-done i { width: 100%; background: var(--ink); }
+.reel-beat.is-active i { background: var(--blue); }
