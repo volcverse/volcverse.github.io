@@ -3,8 +3,8 @@
 window.JIT_DEMOS = {
   hero: ["ball-pass", "coast-return", "twohands-fold-towel-motion3", "onscreen-dog-inspect"],
   reel: {
-    src: "highlights-reel.mp4?v=9",
-    poster: "highlights-reel.jpg?v=9",
+    src: "highlights-reel.mp4?v=10",
+    poster: "highlights-reel.jpg?v=10",
     duration: 27.167,
     shots: [
       { id: "rig-ice", t0: 0.000, t1: 2.250, title: "Coherent World Traversal" },
@@ -12,7 +12,7 @@ window.JIT_DEMOS = {
       { id: "twohands-fold-towel-motion3", t0: 4.500, t1: 6.750, title: "Deformable Object Interaction" },
       { id: "frozen-lemon", t0: 6.750, t1: 8.833, title: "Bullet-Time Control" },
       { id: "ball-pass", t0: 8.833, t1: 10.833, title: "Multi-NPC Physical Interaction" },
-      { id: "park-yellow-walker", t0: 10.833, t1: 14.667, title: "Out-of-Sight Dynamics" },
+      { id: "courtyard-red-walker", t0: 10.833, t1: 14.667, title: "Out-of-Sight Dynamics" },
       { id: "viaduct-track", t0: 14.667, t1: 16.917, title: "Large-Scale Dynamic Scenes" },
       { id: "snap-carriage", t0: 16.917, t1: 18.917, title: "Instant Focal-Length Shift" },
       { id: "social-give-cup-motion3", t0: 18.917, t1: 20.917, title: "Responsive NPC Interaction" },
