@@ -3,22 +3,22 @@
 window.JIT_DEMOS = {
   hero: ["ball-pass", "coast-return", "twohands-fold-towel-motion3", "onscreen-dog-inspect"],
   reel: {
-    src: "highlights-reel.mp4?v=8",
-    poster: "highlights-reel.jpg?v=8",
-    duration: 26.333,
+    src: "highlights-reel.mp4?v=9",
+    poster: "highlights-reel.jpg?v=9",
+    duration: 27.167,
     shots: [
       { id: "rig-ice", t0: 0.000, t1: 2.250, title: "Coherent World Traversal" },
       { id: "atrium-pull-zoom", t0: 2.250, t1: 4.500, title: "Hitchcock Zoom (Dolly Zoom)" },
       { id: "twohands-fold-towel-motion3", t0: 4.500, t1: 6.750, title: "Deformable Object Interaction" },
       { id: "frozen-lemon", t0: 6.750, t1: 8.833, title: "Bullet-Time Control" },
       { id: "ball-pass", t0: 8.833, t1: 10.833, title: "Multi-NPC Physical Interaction" },
-      { id: "ball-short", t0: 10.833, t1: 13.833, title: "Out-of-Sight Dynamics" },
-      { id: "viaduct-track", t0: 13.833, t1: 16.083, title: "Large-Scale Dynamic Scenes" },
-      { id: "snap-carriage", t0: 16.083, t1: 18.083, title: "Instant Focal-Length Shift" },
-      { id: "social-give-cup-motion3", t0: 18.083, t1: 20.083, title: "Responsive NPC Interaction" },
-      { id: "garage-arc", t0: 20.083, t1: 22.167, title: "Camera Orbit" },
-      { id: "helicopter-track", t0: 22.167, t1: 24.167, title: "Dynamic Aerial Tracking" },
-      { id: "coast-return", t0: 24.167, t1: 26.333, title: "Continuous World Exploration" }
+      { id: "park-yellow-walker", t0: 10.833, t1: 14.667, title: "Out-of-Sight Dynamics" },
+      { id: "viaduct-track", t0: 14.667, t1: 16.917, title: "Large-Scale Dynamic Scenes" },
+      { id: "snap-carriage", t0: 16.917, t1: 18.917, title: "Instant Focal-Length Shift" },
+      { id: "social-give-cup-motion3", t0: 18.917, t1: 20.917, title: "Responsive NPC Interaction" },
+      { id: "garage-arc", t0: 20.917, t1: 23.000, title: "Camera Orbit" },
+      { id: "helicopter-track", t0: 23.000, t1: 25.000, title: "Dynamic Aerial Tracking" },
+      { id: "coast-return", t0: 25.000, t1: 27.167, title: "Continuous World Exploration" }
     ]
   },
 
