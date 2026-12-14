@@ -65,7 +65,7 @@
      ======================================================================== */
   const FILTERS = [
     { id: "all", label: "All" },
-    { id: "first", label: "First Author" },
+    { id: "first", label: "First / Co-First" },
     { id: "Diffusion", label: "Diffusion" },
     { id: "VLM", label: "VLM" },
     { id: "Robotics", label: "Robotics" },
@@ -140,9 +140,15 @@
           const primaryUrl = pub.links && pub.links[0] ? pub.links[0].url : null;
           const hasFigure = Boolean(pub.figure);
 
+          const roleLabel = pub.firstAuthor
+            ? /^Canyu Zhao\b/.test(pub.authors)
+              ? "First Author"
+              : "Co-First Author"
+            : null;
+
           const metaParts = [pub.venue];
           if (pub.award) metaParts.push(pub.award);
-          if (pub.firstAuthor) metaParts.push("First Author");
+          if (roleLabel) metaParts.push(roleLabel);
 
           const actionLinks = (pub.links || [])
             .map(
@@ -191,7 +197,7 @@
             <div class="pub-side">
               <span class="label">${escapeHtml(pub.venue)}</span>
               ${pub.award ? `<span class="label pub-award">${escapeHtml(pub.award)}</span>` : ""}
-              ${pub.firstAuthor ? `<span class="label">First Author</span>` : ""}
+              ${roleLabel ? `<span class="label">${escapeHtml(roleLabel)}</span>` : ""}
             </div>
             <div class="pub-text">
               <h2 class="pub-title">${

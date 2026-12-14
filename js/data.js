@@ -14,8 +14,7 @@ window.SITE_DATA = {
     institution: "Zhejiang University",
     location: "Shanghai, China",
     advisors: ["Chunhua Shen", "Hao Chen"],
-    primaryEmail: "canyu.zhao@zju.edu.cn",
-    secondaryEmail: "volcverse@gmail.com",
+    primaryEmail: "volcverse@gmail.com",
     socials: [
       {
         name: "Scholar",
@@ -47,13 +46,13 @@ window.SITE_DATA = {
   researchInterests: [
     {
       index: "01",
-      title: "Diffusion RL & Multimodal Generation",
+      title: "Image/Video Diffusion & Video World Model",
       description:
-        "Exploring the possibilities of multimodal generation across diffusion and flow models, from generalist perception and multi-view 3D editing to streaming video, audio-video control, and multi-objective RL alignment."
+        "Building controllable and generalist diffusion models across images, long videos, and interactive video world models, from visual perception and multi-view 3D editing to audio-video generation and RL post-training."
     },
     {
       index: "02",
-      title: "Large Vision-Language Models",
+      title: "Multi-modal Large Language Model",
       description:
         "Teaching multimodal models not just to describe what they are given, but to actively decide where to look, zoom in, and reason over long audio-visual streams through reinforcement learning."
     },
